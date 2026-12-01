@@ -1,12 +1,6 @@
-# IntelliJ IDEA local state (keep shared project configuration)
-.idea/workspace.xml
-.idea/tasks.xml
-.idea/usage.statistics.xml
-.idea/shelf/
-.idea/queries/
-.idea/dataSources/
-.idea/dataSources.local.xml
-.idea/httpRequests/
+# IntelliJ IDEA
+.idea/
+*.iml
 
 # Kotlin / JVM build output
 /out/
