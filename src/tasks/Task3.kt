@@ -7,12 +7,15 @@ class Task3 : BaseTask(3) {
         val input = InputReader("task3","1").readInput()
         val grid = Task3Grid(input)
         grid.init()
-        println(grid.countSquares())
+        println(grid.countRegularSquares())
 
     }
 
     override fun part2() {
-        TODO("Not yet implemented")
+        val input = InputReader("task3","2").readInput()
+        val grid = Task3Grid(input)
+        grid.init()
+        println(grid.countRotatedSquares())
     }
 }
 
@@ -38,25 +41,38 @@ class Task3Grid(val input: String)
         println("points: $points")
     }
 
-    fun countSquares() : Int {
+    fun countRotatedSquares() : Int {
+        var count = 0
+
+        points.forEach { tl ->
+            // find all points "to the right"
+            val pointsToTheRight = points.filter { it.x > tl.x && it.y >= tl.y}
+
+            pointsToTheRight.forEach{ tr ->
+                val xdiff = tr.x - tl.x
+                val ydiff = tr.y - tl.y
+
+                val bl = points.firstOrNull() { it.x == tl.x - ydiff  && it.y == tl.y + xdiff  }
+                val br =  points.firstOrNull() { it.x == tr.x - ydiff  && it.y == tr.y + xdiff  }
+
+
+                if(bl != null && br != null)
+                {
+                    count++
+                    println("Square: $tl $tr $bl $br")
+                }
+            }
+        }
+
+        return count
+    }
+
+    fun countRegularSquares() : Int {
         var count = 0
         points.forEach { tl ->
             // find all points on the same row and see if they make a square
             val pointsOnSameRow = points.filter { it.y == tl.y && it.x > tl.x}
             pointsOnSameRow.forEach {tr ->
-//                // is there a bottom right
-//                val br = points.firstOrNull() { it.y > tr.y && it.x == tr.x }
-//
-//                if (br == null) return@forEach
-//
-//                // is there a bottom left
-//                val bl = points.firstOrNull() { it.y == br.y && it.x == tl.x }
-//                if(bl != null)
-//                {
-//                    count++
-//                    println("Square: $tl $tr $bl $br")
-//                }
-
                 val xdiff = tr.x - tl.x
 
                 val bl = points.firstOrNull() { it.x == tl.x && it.y == tl.y+xdiff}
@@ -67,8 +83,6 @@ class Task3Grid(val input: String)
                     count++
                     println("Square: $tl $tr $bl $br")
                 }
-
-
             }
         }
 
